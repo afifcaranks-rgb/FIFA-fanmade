@@ -126,7 +126,7 @@ public class MainActivity extends Activity {
         gap(hero, 12);
         hero.addView(text("THE ROAD TO GLORY", 11, gold, true));
         gap(hero, 8);
-        hero.addView(text("BUILD YOUR\nFOOTBALL STORY", 27, Color.WHITE, true));
+        hero.addView(text("AFIFI UNITED", 27, Color.WHITE, true));
         gap(hero, 8);
         hero.addView(text("Manage your squad and take on the next challenge.", 13,
                 Color.rgb(208, 221, 232), false));
