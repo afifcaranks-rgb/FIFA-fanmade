@@ -1,0 +1,50 @@
+[
+  {
+    "player_id": "tw001",
+    "name": "Lin Wei-Cheng",
+    "nationality": "TWN",
+    "position": "GK",
+    "club_id": "twfc001",
+    "overall": 68,
+    "attributes": {
+      "pace": 42,
+      "shooting": 18,
+      "passing": 51,
+      "dribbling": 35,
+      "defending": 20,
+      "physical": 64
+    }
+  },
+  {
+    "player_id": "tw002",
+    "name": "Chen Yu-Hao",
+    "nationality": "TWN",
+    "position": "CB",
+    "club_id": "twfc001",
+    "overall": 66,
+    "attributes": {
+      "pace": 58,
+      "shooting": 31,
+      "passing": 54,
+      "dribbling": 48,
+      "defending": 67,
+      "physical": 70
+    }
+  },
+  {
+    "player_id": "tw003",
+    "name": "Huang Chia-Ming",
+    "nationality": "TWN",
+    "position": "ST",
+    "club_id": "twfc002",
+    "overall": 71,
+    "attributes": {
+      "pace": 76,
+      "shooting": 72,
+      "passing": 55,
+      "dribbling": 69,
+      "defending": 24,
+      "physical": 63
+    }
+  }
+]
