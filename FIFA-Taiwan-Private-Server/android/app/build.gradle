@@ -1,0 +1,13 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.afifi.fifataiwan'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.afifi.fifataiwan'
+        minSdk 23
+        targetSdk 28
+        versionCode 1
+        versionName '0.1.0-alpha'
+    }
+}
