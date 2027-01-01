@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111d">
+<title>FIFA Taiwan Edition | Home</title>
+<style>
+:root{color-scheme:dark;--bg:#07111d;--panel:#101f30;--panel2:#172b40;--line:#2b4258;--text:#f4f7fa;--muted:#9aafc1;--gold:#f1c45b;--cyan:#57d6d0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -20%,#28516a 0,transparent 42%),linear-gradient(140deg,#07111d,#0a1927 65%,#101b29);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Noto Sans TC",sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:11px 15px;font-weight:850}.gold{background:var(--gold);color:#211a0b}.ghost{background:var(--panel2);border:1px solid var(--line);color:var(--text)}.hidden{display:none!important}
+header{height:64px;position:sticky;top:0;z-index:5;background:#07111deF;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.top{max-width:1200px;margin:auto;height:100%;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}.logo{font-weight:1000;letter-spacing:.1em}.logo b{color:var(--gold)}.topright{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}.coins{background:#3b321d;color:#ffe29a;border:1px solid #76653a;padding:8px 12px;border-radius:8px;font-weight:900}
+main{max-width:1200px;margin:24px auto;padding:0 20px}.login{max-width:430px;margin:8vh auto;background:#101f30;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 20px 70px #0006}.eyebrow{font-size:11px;color:var(--cyan);font-weight:900;letter-spacing:.18em}.login h1{font-size:32px;margin:8px 0}.muted{color:var(--muted)}.field{display:grid;gap:6px;margin:14px 0}.field label{font-size:12px;color:var(--muted);font-weight:800}input{background:#091624;border:1px solid var(--line);border-radius:9px;color:white;padding:12px;min-width:0}.authrow{display:flex;gap:8px}.authrow button{flex:1}.status{min-height:22px;color:var(--cyan);font-size:13px;margin-top:10px}
+.hero{position:relative;overflow:hidden;min-height:245px;border:1px solid #496077;border-radius:18px;padding:30px;background:linear-gradient(105deg,#10283b 0%,#173b50 54%,#173046 100%);display:flex;align-items:center;justify-content:space-between;gap:20px}.hero:after{content:"";position:absolute;width:300px;height:300px;border:1px solid #ffffff20;border-radius:50%;right:8%;top:-100px;box-shadow:0 0 0 30px #ffffff08,0 0 0 60px #ffffff05}.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.02;margin:10px 0;max-width:620px}.hero p{color:#c3d2dd;margin:0 0 20px}.heroart{font-size:110px;opacity:.8;z-index:1;filter:drop-shadow(0 18px 14px #0008)}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;margin:25px 0 12px}.sectionhead h2{margin:0;font-size:19px}.sectionhead small{color:var(--muted)}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.tile{min-height:120px;text-align:left;background:linear-gradient(145deg,#172c40,#101e2e);border:1px solid var(--line);border-radius:13px;padding:16px;color:white}.tile .ico{font-size:24px}.tile strong{display:block;margin:10px 0 3px}.tile small{color:var(--muted)}
+.contentgrid{display:grid;grid-template-columns:1.3fr .7fr;gap:14px}.panel{background:#101f30;border:1px solid var(--line);border-radius:14px;padding:17px}.panel h3{margin:0 0 12px}.event{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid var(--line)}.event:first-of-type{border-top:0}.event b{display:block}.event small{color:var(--muted)}.tag{font-size:10px;color:var(--gold);border:1px solid #75623a;border-radius:5px;padding:4px 7px}
+.teamrow{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}.teamrow:last-child{border:0}.rating{font-size:24px;color:var(--gold);font-weight:950}
+.bottomnav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.bottomnav button{background:#102337;border:1px solid var(--line);color:#c7d5df}.bottomnav button.active{background:var(--gold);color:#211a0b;border-color:var(--gold)}
+.screen{margin-top:16px}.screen h2{margin:0 0 8px}.pitch{background:linear-gradient(90deg,#176047,#1b714e);border:5px solid #d2e2d5;border-radius:12px;padding:18px;min-height:310px;display:grid;grid-template-columns:repeat(3,1fr);gap:15px;align-items:center;text-align:center}.playerdot{background:#f4f7fa;color:#0c1a24;border-radius:50%;width:45px;height:45px;margin:auto;display:grid;place-items:center;font-size:12px;font-weight:950;border:3px solid var(--gold)}.slot small{display:block;margin-top:5px;font-size:11px}.modegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.mode{background:#14283b;border:1px solid var(--line);border-radius:13px;padding:18px}.mode h3{margin:0 0 7px}.mode p{color:var(--muted);font-size:13px;min-height:38px}.loading{padding:32px;text-align:center;background:#101f30;border:1px solid var(--line);border-radius:14px}
+footer{text-align:center;color:#6f8498;font-size:11px;padding:30px 10px}
+@media(max-width:760px){.quick{grid-template-columns:repeat(2,1fr)}.contentgrid{grid-template-columns:1fr}.heroart{font-size:70px}.hero{min-height:210px;padding:22px}.modegrid{grid-template-columns:1fr}.top{padding:0 12px}.topright #usernameTop{display:none}}
+@media(max-width:420px){main{padding:0 12px}.heroart{display:none}.quick{gap:8px}.tile{min-height:108px;padding:12px}.login{margin:5vh 12px}}
+</style></head>
+<body>
+<header><div class="top"><div class="logo">FIFA <b>TAIWAN</b> EDITION</div><div class="topright"><span id="usernameTop">GUEST</span><span class="coins" id="coins">🪙 0</span><button class="ghost hidden" id="logout">登出</button></div></div></header>
+<main>
+<section class="login" id="authView"><div class="eyebrow">WELCOME TO THE CLUB</div><h1>建立你的球隊</h1><p class="muted">登入 FIFA Taiwan Edition 示範伺服器，開始管理你的虛構球隊。</p>
+<div class="field"><label for="username">使用者名稱</label><input id="username" autocomplete="username" placeholder="3-24 個字元"></div>
+<div class="field"><label for="password">密碼</label><input id="password" type="password" autocomplete="current-password" placeholder="至少 8 個字元"></div>
+<div class="authrow"><button class="gold" id="login">登入</button><button class="ghost" id="register">建立帳戶</button></div><div class="status" id="authStatus"></div><p class="muted" style="font-size:11px">本頁連接的是獨立本機示範伺服器，不是 EA 帳戶或 EA 線上服務。</p>
+</section>
+<section id="appView" class="hidden">
+<div class="hero"><div><div class="eyebrow">YOUR CLUB. YOUR LEGACY.</div><h1 id="clubTitle">準備好迎接下一場比賽</h1><p>管理球隊、招募球員，然後踏上球場。</p><button class="gold" id="toModes">開始比賽　›</button></div><div class="heroart">⚽</div></div>
+<div class="sectionhead"><h2>快速進入</h2><small>MAIN MENU</small></div>
+<div class="quick">
+<button class="tile" data-screen="modes"><span class="ico">🏟️</span><strong>比賽模式</strong><small>選擇你的下一場比賽</small></button>
+<button class="tile" data-screen="squad"><span class="ico">👕</span><strong>球隊管理</strong><small>查看陣容與戰力</small></button>
+<button class="tile" data-screen="events"><span class="ico">🏆</span><strong>活動中心</strong><small>查看本週活動</small></button>
+<button class="tile" data-screen="market"><span class="ico">🔁</span><strong>轉會市場</strong><small>招募更多球員</small></button>
+</div>
+<div class="contentgrid" style="margin-top:15px">
+<div class="panel"><h3>活動中心　/　EVENTS</h3><div class="event"><div><b>台灣新賽季</b><small>完成你的第一場友誼賽</small></div><span class="tag">進行中</span></div><div class="event"><div><b>新星招募</b><small>探索虛構球員資料庫</small></div><span class="tag">常駐</span></div><div class="event"><div><b>週末挑戰</b><small>活動內容尚未開放</small></div><span class="tag">即將推出</span></div></div>
+<div class="panel"><h3>我的球隊　/　CLUB</h3><div class="teamrow"><span class="muted">球隊名稱</span><b id="clubName">-</b></div><div class="teamrow"><span class="muted">球隊評分</span><span class="rating" id="teamRating">60</span></div><div class="teamrow"><span class="muted">球員收藏</span><b id="ownedCount">0</b></div></div>
+</div>
+<div class="bottomnav"><button class="active" data-screen="home">首頁</button><button data-screen="events">活動</button><button data-screen="squad">球隊</button><button data-screen="market">市場</button><button data-screen="modes">比賽</button></div>
+<div id="subscreen" class="screen hidden"></div>
+</section></main><footer>FIFA TAIWAN EDITION · INDEPENDENT FAN-MADE DEMO · NOT AFFILIATED WITH EA</footer>
+<script>
+const $=id=>document.getElementById(id);let token=localStorage.getItem("ftw_token")||"",profile=null;
+async function api(path,method="GET",body=null){const r=await fetch(path,{method,headers:{"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{})},body:body?JSON.stringify(body):null});const d=await r.json();if(!r.ok)throw Error(d.error||"Request failed");return d}
+function status(s){$("authStatus").textContent=s}
+async function enter(){profile=await api("/api/me");$("authView").classList.add("hidden");$("appView").classList.remove("hidden");$("logout").classList.remove("hidden");$("usernameTop").textContent=profile.username;$("coins").textContent="🪙 "+Number(profile.demo_coins).toLocaleString();$("clubTitle").textContent="歡迎來到 "+profile.club_name;$("clubName").textContent=profile.club_name;$("teamRating").textContent=profile.team_rating;try{const inv=await api("/api/inventory");$("ownedCount").textContent=inv.items.length}catch{}}
+async function auth(kind){try{const username=$("username").value.trim(),password=$("password").value;const d=await api("/api/"+kind,"POST",{username,password});token=d.token;localStorage.setItem("ftw_token",token);status("登入成功");await enter()}catch(e){status(e.message)}}
+$("login").onclick=()=>auth("login");$("register").onclick=()=>auth("register");
+$("logout").onclick=()=>{token="";profile=null;localStorage.removeItem("ftw_token");$("appView").classList.add("hidden");$("authView").classList.remove("hidden");$("logout").classList.add("hidden");$("usernameTop").textContent="GUEST";$("coins").textContent="🪙 0"};
+function showScreen(name){const box=$("subscreen");document.querySelectorAll("[data-screen]").forEach(b=>b.classList.toggle("active",b.dataset.screen===name));if(name==="home"){box.classList.add("hidden");return}box.classList.remove("hidden");
+const views={
+events:`<div class="panel"><h2>活動中心</h2><p class="muted">目前提供活動入口示意。賽事獎勵與任務系統尚未接入。</p><div class="event"><b>台灣新賽季</b><span class="tag">進行中</span></div><div class="event"><b>新星招募</b><span class="tag">常駐</span></div></div>`,
+squad:`<div class="panel"><h2>球隊管理</h2><p class="muted">你的初始陣容預覽。正式球員編成與儲存功能尚未接入。</p><div class="pitch"><div class="slot"><div class="playerdot">ST</div><small>前鋒</small></div><div class="slot"><div class="playerdot">CAM</div><small>攻擊中場</small></div><div class="slot"><div class="playerdot">ST</div><small>前鋒</small></div><div class="slot"><div class="playerdot">CM</div><small>中場</small></div><div class="slot"><div class="playerdot">CDM</div><small>防守中場</small></div><div class="slot"><div class="playerdot">CM</div><small>中場</small></div><div class="slot"><div class="playerdot">LB</div><small>左後衛</small></div><div class="slot"><div class="playerdot">CB</div><small>中後衛</small></div><div class="slot"><div class="playerdot">RB</div><small>右後衛</small></div><div class="slot"><div class="playerdot">CB</div><small>中後衛</small></div><div class="slot"><div class="playerdot">GK</div><small>守門員</small></div></div></div>`,
+market:`<div class="panel"><h2>轉會市場</h2><p class="muted">球員市場由獨立示範目錄提供。</p><button class="gold" onclick="location.href='/shop'">開啟球員市場　›</button></div>`,
+modes:`<div class="panel"><h2>選擇比賽模式</h2><div class="modegrid"><div class="mode"><h3>快速友誼賽</h3><p>與虛構球隊進行單場比賽。</p><button class="gold" onclick="prepareMatch('快速友誼賽')">選擇模式</button></div><div class="mode"><h3>賽季模式</h3><p>完整聯賽流程尚在開發。</p><button class="ghost" onclick="prepareMatch('賽季模式')">預覽流程</button></div><div class="mode"><h3>訓練模式</h3><p>熟悉球場與操作方式。</p><button class="ghost" onclick="prepareMatch('訓練模式')">預覽流程</button></div></div><div id="matchPrep"></div></div>`
+};box.innerHTML=views[name]||""}
+function prepareMatch(mode){$("matchPrep").innerHTML='<div class="loading"><div class="eyebrow">MATCH PREPARATION</div><h2>'+mode+'</h2><p class="muted">下一步：球衣、球場與對手選擇。比賽引擎尚未整合，現在只完成賽前 UI 流程。</p><button class="gold" onclick="showScreen(\'squad\')">確認陣容</button></div>'}
+document.querySelectorAll("[data-screen]").forEach(b=>b.addEventListener("click",()=>showScreen(b.dataset.screen)));$("toModes").onclick=()=>{showScreen("modes");$("subscreen").scrollIntoView({behavior:"smooth",block:"start"})};
+if(token)enter().catch(()=>{token="";localStorage.removeItem("ftw_token")});
+</script></body></html>
