@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a2b">
+<title>FIFA Taiwan Edition | Transfer Market</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121e31;--panel2:#192941;--line:#2b3d56;--muted:#9aabc1;--text:#f4f7fb;--gold:#f2c45b;--cyan:#54d5d0;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#263d5c 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Noto Sans TC",sans-serif}
+header{position:sticky;top:0;z-index:5;background:#0b1220ed;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+.top{max-width:1180px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:900;letter-spacing:.08em}.brand span{color:var(--gold)}.wallet{border:1px solid #806b36;background:#332b19;color:#ffe39a;padding:8px 13px;border-radius:9px;font-weight:800}
+main{max-width:1180px;margin:28px auto;padding:0 20px}.hero{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.16em}.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:7px 0}.hero p{margin:0;color:var(--muted)}
+.layout{display:grid;grid-template-columns:250px 1fr;gap:18px}.panel{background:linear-gradient(160deg,var(--panel),#101a2a);border:1px solid var(--line);border-radius:15px;padding:16px}.panel h2{font-size:15px;margin:0 0 13px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;color:var(--muted);font-weight:700}input,select{width:100%;background:#0b1525;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:11px;font:inherit;min-width:0}button{font:inherit;cursor:pointer;border:0;border-radius:9px;padding:10px 13px;font-weight:800}.primary{background:var(--gold);color:#211a0c}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.danger{background:#47252c;color:#ffd7d7}.auth-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hint{font-size:12px;color:var(--muted)}.status{min-height:22px;color:var(--cyan);font-size:13px;margin-top:8px}.toolbar{display:flex;gap:10px;align-items:center;margin-bottom:13px}.toolbar input{flex:1}.count{font-size:12px;color:var(--muted);white-space:nowrap}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.player{position:relative;overflow:hidden;background:linear-gradient(145deg,#233852,#121f31 70%);border:1px solid var(--line);border-radius:13px;padding:13px;min-width:0}.player:before{content:"";position:absolute;width:110px;height:110px;right:-45px;top:-50px;border-radius:50%;background:#f2c45b18}.rating{font-size:31px;font-weight:950;color:var(--gold);line-height:1}.pos{font-size:11px;color:var(--cyan);font-weight:900;letter-spacing:.12em}.name{font-weight:850;margin:10px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.club{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:12px 0;font-size:11px;color:#bdc9d8}.stats b{color:#fff}.card-bottom{display:flex;justify-content:space-between;align-items:center;gap:6px;border-top:1px solid #ffffff18;padding-top:10px}.price{font-weight:900;color:#ffe39a;font-size:13px}.buy{padding:8px 10px;background:var(--gold);color:#20190b;font-size:12px}.buy:disabled{opacity:.4;cursor:not-allowed}.pager{display:flex;justify-content:center;align-items:center;gap:12px;padding:18px}.empty{grid-column:1/-1;padding:35px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}.foot{color:var(--muted);font-size:11px;text-align:center;margin:22px 0}.tag{display:inline-block;font-size:10px;font-weight:900;border-radius:5px;padding:2px 6px;background:#ffffff12;color:#d8e3f2;margin-top:5px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.filters h2,.filters .full{grid-column:1/-1}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){main{padding:0 12px}.top{padding:12px}.hero{display:block}.grid{gap:8px}.player{padding:10px}.rating{font-size:27px}.toolbar{flex-wrap:wrap}.toolbar input{flex-basis:100%}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand">FIFA <span>TAIWAN</span> EDITION</div><div class="wallet">🪙 <span id="coins">未登入</span></div></div></header>
+<main>
+<section class="hero"><div><div class="eyebrow">TRANSFER MARKET / 球員市場</div><h1>尋找你的下一位球星</h1><p>探索虛構球員、組建你的夢幻球隊。</p></div></section>
+<div class="layout">
+<aside class="panel">
+ <h2>帳戶 / ACCOUNT</h2>
+ <div class="field"><label for="username">使用者名稱</label><input id="username" autocomplete="username" placeholder="3-24 個字元"></div>
+ <div class="field"><label for="password">密碼</label><input id="password" type="password" autocomplete="current-password" placeholder="至少 8 個字元"></div>
+ <div class="auth-actions"><button class="primary" id="login">登入</button><button class="secondary" id="register">註冊</button></div>
+ <div class="status" id="authStatus" aria-live="polite"></div>
+ <p class="hint">登入後可使用示範金幣購買球員。新帳戶會獲得 100,000 示範金幣。</p>
+ <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+ <div class="filters">
+ <h2>搜尋篩選 / FILTERS</h2>
+ <div class="field full"><label for="league">聯賽</label><select id="league"><option value="">全部聯賽</option></select></div>
+ <div class="field"><label for="position">位置</label><select id="position"><option value="">全部</option><option>GK</option><option>RB</option><option>CB</option><option>LB</option><option>CDM</option><option>CM</option><option>CAM</option><option>RW</option><option>LW</option><option>ST</option></select></div>
+ <div class="field"><label for="rarity">品質</label><select id="rarity"><option value="">全部</option><option>Bronze</option><option>Silver</option><option>Gold</option><option>Elite</option></select></div>
+ <button class="secondary full" id="reset">重設篩選</button>
+ </div>
+</aside>
+<section>
+ <div class="toolbar"><input id="search" placeholder="搜尋球員名稱或 ID…"><span class="count" id="count">載入中…</span></div>
+ <div class="grid" id="players"><div class="empty">正在載入球員市場…</div></div>
+ <div class="pager"><button class="secondary" id="prev">上一頁</button><span class="count" id="page">1 / 1</span><button class="secondary" id="next">下一頁</button></div>
+</section>
+</div>
+<div class="foot">獨立粉絲專案示範介面。球員、俱樂部、評分及金幣均為虛構資料，與 EA 官方服務無關。</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let page=1,pages=1,token=sessionStorage.getItem("fifa_demo_token")||"",debounce;
+const money=n=>Number(n||0).toLocaleString("en-US");
+async function api(path,options={}){const headers={"Content-Type":"application/json",...(options.headers||{})};if(token)headers.Authorization="Bearer "+token;const res=await fetch(path,{...options,headers});let data={};try{data=await res.json()}catch{}if(!res.ok)throw new Error(data.error||"Request failed");return data}
+function status(message){$("authStatus").textContent=message}
+async function refreshMe(){if(!token){$("coins").textContent="未登入";return}try{const me=await api("/api/me");$("coins").textContent=money(me.demo_coins);status("已登入："+me.username)}catch(e){token="";sessionStorage.removeItem("fifa_demo_token");$("coins").textContent="未登入";status(e.message)}}
+async function auth(mode){try{const username=$("username").value.trim(),password=$("password").value;const data=await api("/api/"+mode,{method:"POST",body:JSON.stringify({username,password})});token=data.token;sessionStorage.setItem("fifa_demo_token",token);await refreshMe();}catch(e){status(e.message)}}
+async function loadLeagues(){try{const d=await api("/api/leagues?limit=100");for(const l of d.items){const o=document.createElement("option");o.value=l.league_id;o.textContent=l.name+" · "+l.country;$("league").append(o)}}catch(e){status("聯賽載入失敗："+e.message)}}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function loadPlayers(){const params=new URLSearchParams({page,limit:30});for(const [key,id] of [["search","search"],["league_id","league"],["position","position"],["rarity","rarity"]])if($(id).value.trim())params.set(key,$(id).value.trim());$("players").innerHTML='<div class="empty">載入中…</div>';try{const data=await api("/api/shop?"+params);pages=Math.max(1,data.pages);$("count").textContent=money(data.total)+" 位球員";$("page").textContent=page+" / "+pages;$("prev").disabled=page<=1;$("next").disabled=page>=pages;if(!data.items.length){$("players").innerHTML='<div class="empty">找不到符合條件的球員。</div>';return}
+$("players").innerHTML=data.items.map(item=>{const p=item.player||{};const owned=false;return '<article class="player"><div class="rating">'+esc(p.overall)+'</div><div class="pos">'+esc(p.position)+' · '+esc(p.nationality)+'</div><div class="name">'+esc(p.name)+'</div><div class="club">'+esc(p.club_id)+' · '+esc(p.age)+' 歲</div><span class="tag">'+esc(item.rarity)+'</span><div class="stats"><span>PAC <b>'+esc(p.attributes?.pace)+'</b></span><span>SHO <b>'+esc(p.attributes?.shooting)+'</b></span><span>PAS <b>'+esc(p.attributes?.passing)+'</b></span><span>DRI <b>'+esc(p.attributes?.dribbling)+'</b></span><span>DEF <b>'+esc(p.attributes?.defending)+'</b></span><span>PHY <b>'+esc(p.attributes?.physical)+'</b></span></div><div class="card-bottom"><span class="price">🪙 '+money(item.price_coins)+'</span><button class="buy" data-buy="'+esc(p.player_id)+'">購買</button></div></article>'}).join("")}catch(e){$("players").innerHTML='<div class="empty">'+esc(e.message)+'</div>'}}
+async function buy(id,button){if(!token){status("請先登入或註冊。");return}button.disabled=true;try{const result=await api("/api/shop/buy",{method:"POST",body:JSON.stringify({player_id:id})});status("購買成功！球員已加入你的球隊。");$("coins").textContent=money(result.demo_coins)}catch(e){status(e.message)}finally{button.disabled=false}}
+$("login").onclick=()=>auth("login");$("register").onclick=()=>auth("register");$("prev").onclick=()=>{if(page>1){page--;loadPlayers()}};$("next").onclick=()=>{if(page<pages){page++;loadPlayers()}};
+$("players").addEventListener("click",e=>{const b=e.target.closest("[data-buy]");if(b)buy(b.dataset.buy,b)});
+for(const id of ["league","position","rarity"])$(id).onchange=()=>{page=1;loadPlayers()};
+$("search").oninput=()=>{clearTimeout(debounce);debounce=setTimeout(()=>{page=1;loadPlayers()},250)};
+$("reset").onclick=()=>{$("league").value="";$("position").value="";$("rarity").value="";$("search").value="";page=1;loadPlayers()};
+refreshMe();loadLeagues().then(loadPlayers);
+</script>
+</body></html>
