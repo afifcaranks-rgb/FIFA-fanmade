@@ -5,7 +5,8 @@ This is an independent demo service. It is not compatible with EA services
 unless a separately documented, authorized client integration is developed.
 """
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import urlparse
+from urllib.parse import urlparse, parse_qs
+from pathlib import Path
 import hashlib
 import hmac
 import json
@@ -18,6 +19,12 @@ HOST = os.environ.get("FIFA_SERVER_HOST", "127.0.0.1")
 PORT = int(os.environ.get("FIFA_SERVER_PORT", "8787"))
 DB_PATH = os.environ.get("FIFA_SERVER_DB", "taiwan_dev.db")
 TOKENS = {}  # In-memory demo sessions; restart logs everyone out.
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+
+
+def load_catalog(filename):
+    with (DATA_DIR / filename).open("r", encoding="utf-8") as stream:
+        return json.load(stream)
 
 def db():
     conn = sqlite3.connect(DB_PATH)
@@ -77,6 +84,39 @@ class API(BaseHTTPRequestHandler):
         if path == "/health":
             return send(self, 200, {"ok": True, "service": "FIFA Taiwan dev backend",
                                     "mode": "local prototype", "time": int(time.time())})
+
+        # Public read-only fictional football catalog and player shop.
+        query = parse_qs(urlparse(self.path).query)
+        if path in ("/api/leagues", "/api/clubs", "/api/players", "/api/shop"):
+            filename = {
+                "/api/leagues": "leagues.json",
+                "/api/clubs": "clubs.generated.json",
+                "/api/players": "players.generated.json",
+                "/api/shop": "shop_catalog.json"
+            }[path]
+            rows = load_catalog(filename)
+            if path == "/api/shop":
+                player_rows = {p["player_id"]: p for p in load_catalog("players.generated.json")}
+                rows = [dict(item, player=player_rows.get(item["player_id"])) for item in rows]
+            for field in ("league_id", "club_id", "position", "rarity", "nationality"):
+                value = query.get(field, [None])[0]
+                if value:
+                    rows = [row for row in rows if row.get(field) == value or
+                            (row.get("player") or {}).get(field) == value]
+            search = query.get("search", [""])[0].strip().casefold()
+            if search:
+                rows = [row for row in rows if search in str(row.get("name", (row.get("player") or {}).get("name", ""))).casefold()]
+            try:
+                page = max(1, int(query.get("page", ["1"])[0]))
+                limit = min(100, max(1, int(query.get("limit", ["50"])[0])))
+            except ValueError:
+                return send(self, 400, {"error": "page and limit must be integers"})
+            total = len(rows)
+            start = (page - 1) * limit
+            return send(self, 200, {"items": rows[start:start + limit], "page": page,
+                                    "limit": limit, "total": total,
+                                    "pages": (total + limit - 1) // limit})
+
         uid = user_for(self)
         if not uid:
             return send(self, 401, {"error": "Sign in to the local demo server"})
