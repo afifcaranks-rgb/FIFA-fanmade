@@ -1,0 +1,41 @@
+name: Inspect FC Mobile files.big
+on:
+  workflow_dispatch:
+    inputs:
+      apk_url:
+        description: "Direct HTTPS download URL for the APK (temporary link is fine)"
+        required: true
+        type: string
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download supplied APK
+        env:
+          APK_URL: ${{ inputs.apk_url }}
+        run: |
+          python - <<'PY'
+          import os
+          import urllib.request
+          url = os.environ["APK_URL"]
+          if not url.startswith("https://"):
+              raise SystemExit("Only HTTPS download URLs are accepted.")
+          request = urllib.request.Request(url, headers={"User-Agent": "FIFA-Taiwan-Asset-Inspector/1.0"})
+          with urllib.request.urlopen(request, timeout=60) as response, open("/tmp/fc-mobile.apk", "wb") as out:
+              while chunk := response.read(1024 * 1024):
+                  out.write(chunk)
+          PY
+      - name: Inventory files.big
+        run: python FIFA-Taiwan-Private-Server/tools/inspect_fifa_big.py /tmp/fc-mobile.apk
+      - name: Upload inspection report
+        uses: actions/upload-artifact@v4
+        with:
+          name: fc-mobile-files-big-inventory
+          path: big-inspection/
+          if-no-files-found: error
