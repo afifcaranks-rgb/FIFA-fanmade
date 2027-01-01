@@ -258,7 +258,7 @@ public class MainActivity extends Activity {
         gap(details, 6);
         details.addView(text("Taiwan  •  Fictional player", 11, Color.rgb(174,192,211), false));
         gap(details, 5);
-        details.addView(text("DEMO TRANSFER LISTING", 9, teal, true));
+        details.addView(text("OVR 84   •   SKILL MOVES 4★", 10, gold, true));\n        gap(details, 5);\n        details.addView(text("FICTIONAL PLAYER CARD", 9, teal, true));
         card.addView(details, new LinearLayout.LayoutParams(0, -2, 1));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
         lp.bottomMargin = dp(10);
