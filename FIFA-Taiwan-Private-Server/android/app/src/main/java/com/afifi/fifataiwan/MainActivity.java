@@ -122,6 +122,8 @@ public class MainActivity extends Activity {
                 new int[]{Color.rgb(32, 76, 91), Color.rgb(16, 34, 55), Color.rgb(20, 27, 45)});
         heroBackground.setCornerRadius(dp(18));
         hero.setBackground(heroBackground);
+        hero.addView(new GameArtView(this, GameArtView.STADIUM), new LinearLayout.LayoutParams(-1, dp(112)));
+        gap(hero, 12);
         hero.addView(text("THE ROAD TO GLORY", 11, gold, true));
         gap(hero, 8);
         hero.addView(text("BUILD YOUR\nFOOTBALL STORY", 27, Color.WHITE, true));
@@ -151,18 +153,8 @@ public class MainActivity extends Activity {
 
     private void squad() {
         title("TEAM MANAGEMENT", "MY SQUAD", "Formation 4-3-3  •  Squad rating 72");
-        LinearLayout pitch = column();
-        pitch.setPadding(dp(12), dp(18), dp(12), dp(18));
-        pitch.setBackground(shape(Color.rgb(20, 76, 65), 16, Color.rgb(45, 119, 96)));
-        pitch.setGravity(Gravity.CENTER);
-        pitch.addView(text("LW                 ST                 RW", 14, Color.WHITE, true));
-        gap(pitch, 28);
-        pitch.addView(text("        CM        CM        CM", 14, Color.WHITE, true));
-        gap(pitch, 28);
-        pitch.addView(text("LB        CB        CB        RB", 14, Color.WHITE, true));
-        gap(pitch, 28);
-        pitch.addView(text("GK", 14, Color.WHITE, true));
-        content.addView(pitch);
+        content.addView(new GameArtView(this, GameArtView.PITCH),
+                new LinearLayout.LayoutParams(-1, dp(300)));
         gap(content, 16);
         sectionHeading("STARTING XI", "PLAYER SLOTS");
         String[] positions = {"GK  •  Lin Wei", "RB  •  Chen Bo", "CB  •  Huang Jun",
@@ -185,7 +177,7 @@ public class MainActivity extends Activity {
         String[] players = {"A. Nakamura  •  ST  •  84", "M. Chen  •  CAM  •  82",
                 "J. Lin  •  CB  •  80", "K. Huang  •  RW  •  79",
                 "D. Wu  •  GK  •  78", "R. Wang  •  CM  •  77"};
-        for (String p : players) infoCard(p, "Taiwan  •  Fictional player", "Demo listing  •  Price varies");
+        for (String p : players) playerCard(p);
     }
 
     private void play() {
@@ -252,6 +244,25 @@ public class MainActivity extends Activity {
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2);
         p.bottomMargin = dp(9);
         content.addView(card, p);
+    }
+
+    private void playerCard(String heading) {
+        LinearLayout card = row();
+        card.setPadding(dp(10), dp(10), dp(12), dp(10));
+        card.setBackground(shape(panel, 13, Color.rgb(35, 53, 74)));
+        GameArtView art = new GameArtView(this, GameArtView.PLAYER);
+        card.addView(art, new LinearLayout.LayoutParams(dp(76), dp(92)));
+        LinearLayout details = column();
+        details.setPadding(dp(12), 0, 0, 0);
+        details.addView(text(heading, 14, Color.WHITE, true));
+        gap(details, 6);
+        details.addView(text("Taiwan  •  Fictional player", 11, Color.rgb(174,192,211), false));
+        gap(details, 5);
+        details.addView(text("DEMO TRANSFER LISTING", 9, teal, true));
+        card.addView(details, new LinearLayout.LayoutParams(0, -2, 1));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+        lp.bottomMargin = dp(10);
+        content.addView(card, lp);
     }
 
     private void modeCard(String heading, String detail) {
