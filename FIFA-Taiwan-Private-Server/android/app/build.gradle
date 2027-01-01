@@ -7,7 +7,22 @@ android {
         applicationId 'com.afifi.fifataiwan'
         minSdk 23
         targetSdk 28
-        versionCode 1
-        versionName '0.1.0-alpha'
+        versionCode 2
+        versionName '0.2.0-beta'
     }
 }
+
+def generatedIconRes = layout.buildDirectory.dir("generated/launcherIcon/res")
+android.sourceSets.main.res.srcDir(generatedIconRes)
+
+tasks.register("generateLauncherIcon") {
+    inputs.file(file("src/main/assets/launcher_icon.b64"))
+    outputs.file(generatedIconRes.map { it.file("mipmap-nodpi/ic_launcher.png") })
+    doLast {
+        def iconFile = file("src/main/assets/launcher_icon.b64")
+        def output = generatedIconRes.get().file("mipmap-nodpi/ic_launcher.png").asFile
+        output.parentFile.mkdirs()
+        output.bytes = java.util.Base64.decoder.decode(iconFile.text.trim())
+    }
+}
+tasks.named("preBuild").configure { dependsOn("generateLauncherIcon") }
