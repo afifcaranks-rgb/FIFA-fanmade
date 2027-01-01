@@ -20,6 +20,7 @@ PORT = int(os.environ.get("FIFA_SERVER_PORT", "8787"))
 DB_PATH = os.environ.get("FIFA_SERVER_DB", "taiwan_dev.db")
 TOKENS = {}  # In-memory demo sessions; restart logs everyone out.
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+WEB_DIR = Path(__file__).resolve().parent.parent / "web"
 
 
 def load_catalog(filename):
@@ -52,6 +53,14 @@ def init_db():
             demo_coins INTEGER NOT NULL DEFAULT 100000,
             FOREIGN KEY(user_id) REFERENCES users(id)
         );
+        CREATE TABLE IF NOT EXISTS user_players (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER NOT NULL,
+            player_id TEXT NOT NULL,
+            bought_at INTEGER NOT NULL,
+            UNIQUE(user_id, player_id),
+            FOREIGN KEY(user_id) REFERENCES users(id)
+        );
         """)
 
 def send(handler, status, payload):
@@ -81,6 +90,18 @@ class API(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = urlparse(self.path).path
+        if path in ("/", "/shop", "/shop/"):
+            page = WEB_DIR / "shop" / "index.html"
+            if not page.is_file():
+                return send(self, 404, {"error": "Shop UI not found"})
+            raw = page.read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(raw)))
+            self.send_header("Cache-Control", "no-cache")
+            self.end_headers()
+            self.wfile.write(raw)
+            return
         if path == "/health":
             return send(self, 200, {"ok": True, "service": "FIFA Taiwan dev backend",
                                     "mode": "local prototype", "time": int(time.time())})
@@ -131,6 +152,13 @@ class API(BaseHTTPRequestHandler):
             if not row:
                 return send(self, 404, {"error": "Demo profile not found"})
             return send(self, 200, dict(row))
+        if path == "/api/inventory":
+            with db() as conn:
+                owned = conn.execute(
+                    "SELECT player_id FROM user_players WHERE user_id=?", (uid,)).fetchall()
+            ids = {row["player_id"] for row in owned}
+            players = [p for p in load_catalog("players.generated.json") if p["player_id"] in ids]
+            return send(self, 200, {"items": players})
         return send(self, 404, {"error": "Route not found"})
 
     def do_POST(self):
@@ -178,6 +206,35 @@ class API(BaseHTTPRequestHandler):
             token = secrets.token_urlsafe(32)
             TOKENS[token] = row["id"]
             return send(self, 200, {"token": token, "message": "Signed in to local demo"})
+
+        if path == "/api/shop/buy":
+            uid = user_for(self)
+            if not uid:
+                return send(self, 401, {"error": "Authorization required"})
+            player_id = str(data.get("player_id", "")).strip()
+            catalog = load_catalog("shop_catalog.json")
+            listing = next((item for item in catalog if item["player_id"] == player_id), None)
+            if not listing:
+                return send(self, 404, {"error": "Player not found in shop"})
+            price = int(listing["price_coins"])
+            with db() as conn:
+                owned = conn.execute(
+                    "SELECT 1 FROM user_players WHERE user_id=? AND player_id=?",
+                    (uid, player_id)).fetchone()
+                if owned:
+                    return send(self, 409, {"error": "Player already owned"})
+                wallet = conn.execute(
+                    "SELECT demo_coins FROM wallets WHERE user_id=?", (uid,)).fetchone()
+                if not wallet or wallet["demo_coins"] < price:
+                    return send(self, 400, {"error": "Not enough demo coins"})
+                conn.execute("UPDATE wallets SET demo_coins=demo_coins-? WHERE user_id=?",
+                             (price, uid))
+                conn.execute("INSERT INTO user_players(user_id,player_id,bought_at) VALUES(?,?,?)",
+                             (uid, player_id, int(time.time())))
+                balance = conn.execute(
+                    "SELECT demo_coins FROM wallets WHERE user_id=?", (uid,)).fetchone()["demo_coins"]
+            return send(self, 200, {"ok": True, "player_id": player_id,
+                                    "price_coins": price, "demo_coins": balance})
 
         if path == "/api/club/rename":
             uid = user_for(self)
