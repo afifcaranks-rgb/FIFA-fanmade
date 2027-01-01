@@ -1,240 +1,300 @@
 package com.afifi.fifataiwan;
 
 import android.app.Activity;
-import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
 import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
-import android.os.Handler;
 import android.view.Gravity;
 import android.view.View;
-import android.view.Window;
-import android.view.WindowManager;
 import android.widget.Button;
+import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
-/** Native Android opening cinematic and menu. No WebView or HTML is used. */
+/** Original native football-game UI. No WebView and no copied EA artwork/code. */
 public class MainActivity extends Activity {
-    private final Handler handler = new Handler();
-    private Runnable showMenu;
-    private int gold = Color.rgb(238, 190, 78);
-    private int cyan = Color.rgb(75, 216, 204);
-    private int bg = Color.rgb(5, 13, 24);
+    private final int bg = Color.rgb(7, 13, 24);
+    private final int panel = Color.rgb(17, 29, 46);
+    private final int panel2 = Color.rgb(25, 42, 63);
+    private final int gold = Color.rgb(241, 190, 75);
+    private final int teal = Color.rgb(65, 211, 194);
+    private LinearLayout root;
+    private LinearLayout content;
+    private String active = "HOME";
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         getWindow().setStatusBarColor(bg);
         getWindow().setNavigationBarColor(bg);
-        getWindow().setFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON,
-                WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        showIntro();
+        getWindow().getDecorView().setSystemUiVisibility(0);
+        show("HOME");
     }
 
-    private void showIntro() {
-        setContentView(new IntroView());
-        showMenu = this::showHome;
-        handler.postDelayed(showMenu, 4200L);
+    private int dp(float v) {
+        return (int)(v * getResources().getDisplayMetrics().density + .5f);
     }
 
-    private void showHome() {
-        LinearLayout root = new LinearLayout(this);
-        root.setOrientation(LinearLayout.VERTICAL);
-        root.setPadding(dp(22), dp(26), dp(22), dp(24));
-        root.setBackgroundColor(bg);
-
-        TextView brand = label("FIFA  TAIWAN", 17, gold);
-        brand.setLetterSpacing(0.12f);
-        root.addView(brand);
-
-        TextView hero = label("BUILD YOUR\nLEGACY.", 38, Color.WHITE);
-        hero.setTypeface(Typeface.create("sans-serif-black", Typeface.NORMAL));
-        LinearLayout.LayoutParams hp = new LinearLayout.LayoutParams(-1, -2);
-        hp.topMargin = dp(54);
-        root.addView(hero, hp);
-
-        TextView sub = label("BANGUN KLUB. KUMPULKAN PEMAIN. MENANGKAN MUSIM.", 13,
-                Color.rgb(164, 184, 202));
-        LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(-1, -2);
-        sp.topMargin = dp(14);
-        root.addView(sub, sp);
-
-        TextView version = label("V2 BETA  •  0.2.0", 12, cyan);
-        LinearLayout.LayoutParams vp = new LinearLayout.LayoutParams(-1, -2);
-        vp.topMargin = dp(36);
-        root.addView(version, vp);
-
-        addMenuButton(root, "TRANSFER MARKET", () -> showSection("TRANSFER MARKET",
-                "Katalog pemain fiksi akan dihubungkan pada pembaruan berikutnya."));
-        addMenuButton(root, "MY SQUAD  •  4-3-3", () -> showSection("MY SQUAD",
-                "Susunan tim 4-3-3\n\nLW             ST             RW\n\n\nCM           CM           CDM\n\n\nLB       CB       CB       RB\n\n\n                 GK"));
-        addMenuButton(root, "GAME MODES", () -> showSection("GAME MODES",
-                "QUICK MATCH\n\nTRAINING\n\nCAREER"));
-        TextView foot = label("INDEPENDENT FAN PROJECT  •  NOT AFFILIATED WITH EA", 10,
-                Color.rgb(112, 132, 151));
-        LinearLayout.LayoutParams fp = new LinearLayout.LayoutParams(-1, -2);
-        fp.topMargin = dp(28);
-        root.addView(foot, fp);
-
-        ScrollView scroll = new ScrollView(this);
-        scroll.setFillViewport(true);
-        scroll.addView(root);
-        setContentView(scroll);
+    private GradientDrawable shape(int color, int radius, int stroke) {
+        GradientDrawable d = new GradientDrawable();
+        d.setColor(color);
+        d.setCornerRadius(dp(radius));
+        if (stroke != 0) d.setStroke(dp(1), stroke);
+        return d;
     }
 
-    private void showSection(String title, String body) {
-        LinearLayout root = new LinearLayout(this);
-        root.setOrientation(LinearLayout.VERTICAL);
-        root.setPadding(dp(22), dp(28), dp(22), dp(22));
-        root.setBackgroundColor(bg);
-        root.addView(label("FIFA  TAIWAN", 16, gold));
-        TextView heading = label(title, 29, Color.WHITE);
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2);
-        p.topMargin = dp(45);
-        root.addView(heading, p);
-        TextView content = label(body, 16, Color.rgb(204, 216, 228));
-        LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(-1, -2);
-        cp.topMargin = dp(25);
-        root.addView(content, cp);
-        Button back = makeButton("BACK TO HOME");
-        LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(-1, dp(54));
-        bp.topMargin = dp(35);
-        root.addView(back, bp);
-        back.setOnClickListener(v -> showHome());
-        setContentView(root);
-    }
-
-    private void addMenuButton(LinearLayout root, String text, Runnable action) {
-        Button b = makeButton(text);
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, dp(58));
-        p.topMargin = dp(13);
-        root.addView(b, p);
-        b.setOnClickListener(v -> action.run());
-    }
-
-    private Button makeButton(String text) {
-        Button b = new Button(this);
-        b.setText(text);
-        b.setTextSize(14);
-        b.setTextColor(Color.rgb(23, 21, 15));
-        b.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
-        b.setAllCaps(false);
-        b.setBackgroundTintList(android.content.res.ColorStateList.valueOf(gold));
-        return b;
-    }
-
-    private TextView label(String text, int size, int color) {
+    private TextView text(String value, int size, int color, boolean bold) {
         TextView t = new TextView(this);
-        t.setText(text);
+        t.setText(value);
         t.setTextSize(size);
         t.setTextColor(color);
-        t.setGravity(Gravity.START);
+        t.setTypeface(Typeface.create(bold ? "sans-serif" : "sans-serif-light",
+                bold ? Typeface.BOLD : Typeface.NORMAL));
         return t;
     }
 
-    private int dp(float value) {
-        return (int)(value * getResources().getDisplayMetrics().density + 0.5f);
+    private LinearLayout column() {
+        LinearLayout l = new LinearLayout(this);
+        l.setOrientation(LinearLayout.VERTICAL);
+        return l;
     }
 
-    @Override protected void onDestroy() {
-        handler.removeCallbacksAndMessages(null);
-        super.onDestroy();
+    private LinearLayout row() {
+        LinearLayout l = new LinearLayout(this);
+        l.setOrientation(LinearLayout.HORIZONTAL);
+        l.setGravity(Gravity.CENTER_VERTICAL);
+        return l;
     }
 
-    /** Original 4.2-second football-inspired geometric intro animation. */
-    private final class IntroView extends View {
-        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final long started = System.currentTimeMillis();
-        private final Handler frameHandler = new Handler();
-        private final Runnable frame = new Runnable() {
-            @Override public void run() {
-                invalidate();
-                if (System.currentTimeMillis() - started < 4300L) {
-                    frameHandler.postDelayed(this, 16L);
-                }
-            }
-        };
+    private void gap(LinearLayout parent, int height) {
+        View v = new View(this);
+        parent.addView(v, new LinearLayout.LayoutParams(1, dp(height)));
+    }
 
-        IntroView() {
-            super(MainActivity.this);
-            setLayerType(View.LAYER_TYPE_SOFTWARE, null);
-            frameHandler.post(frame);
+    private void show(String page) {
+        active = page;
+        root = column();
+        root.setBackgroundColor(bg);
+        root.setPadding(dp(16), dp(14), dp(16), dp(10));
+
+        LinearLayout header = row();
+        TextView brand = text("TAIWAN  /  FOOTBALL", 13, gold, true);
+        brand.setLetterSpacing(.08f);
+        header.addView(brand, new LinearLayout.LayoutParams(0, -2, 1));
+        TextView wallet = text("◈  100,000", 13, teal, true);
+        header.addView(wallet);
+        root.addView(header);
+
+        ScrollView scroll = new ScrollView(this);
+        scroll.setFillViewport(false);
+        content = column();
+        content.setPadding(0, dp(18), 0, dp(18));
+        scroll.addView(content);
+        root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
+
+        if ("HOME".equals(page)) home();
+        else if ("SQUAD".equals(page)) squad();
+        else if ("MARKET".equals(page)) market();
+        else if ("PLAY".equals(page)) play();
+        else settings();
+
+        root.addView(bottomNav());
+        setContentView(root);
+    }
+
+    private void title(String eyebrow, String heading, String detail) {
+        content.addView(text(eyebrow, 11, teal, true));
+        gap(content, 5);
+        content.addView(text(heading, 30, Color.WHITE, true));
+        if (detail != null) {
+            gap(content, 5);
+            content.addView(text(detail, 13, Color.rgb(164, 181, 201), false));
         }
+        gap(content, 18);
+    }
 
-        @Override protected void onDraw(Canvas c) {
-            super.onDraw(c);
-            float w = getWidth(), h = getHeight();
-            float t = Math.min(1f, (System.currentTimeMillis() - started) / 4200f);
-            c.drawColor(Color.rgb(3, 8, 16));
+    private void home() {
+        title("SEASON 01  •  TAIWAN", "CLUB HUB", "Your club. Your decisions. Your season.");
+        LinearLayout hero = column();
+        hero.setPadding(dp(18), dp(18), dp(18), dp(18));
+        hero.setBackground(new GradientDrawable(GradientDrawable.Orientation.TL_BR,
+                new int[]{Color.rgb(32, 76, 91), Color.rgb(16, 34, 55), Color.rgb(20, 27, 45)}));
+        hero.setCornerRadius(dp(18));
+        hero.addView(text("THE ROAD TO GLORY", 11, gold, true));
+        gap(hero, 8);
+        hero.addView(text("BUILD YOUR\nFOOTBALL STORY", 27, Color.WHITE, true));
+        gap(hero, 8);
+        hero.addView(text("Manage your squad and take on the next challenge.", 13,
+                Color.rgb(208, 221, 232), false));
+        gap(hero, 14);
+        Button start = actionButton("ENTER MATCH CENTER", gold);
+        hero.addView(start, new LinearLayout.LayoutParams(-1, dp(48)));
+        start.setOnClickListener(v -> show("PLAY"));
+        content.addView(hero);
+        gap(content, 20);
+        sectionHeading("YOUR CLUB", "PROFILE");
+        LinearLayout stats = row();
+        stats.addView(stat("OVR", "72"), new LinearLayout.LayoutParams(0, dp(82), 1));
+        stats.addView(stat("CHEMISTRY", "85"), new LinearLayout.LayoutParams(0, dp(82), 1));
+        stats.addView(stat("DIVISION", "III"), new LinearLayout.LayoutParams(0, dp(82), 1));
+        content.addView(stats);
+        gap(content, 20);
+        sectionHeading("FEATURED", "CLUB ACTIVITIES");
+        horizontalCards(new String[]{"DAILY TRAINING", "SQUAD BUILDING", "TRANSFER MARKET"},
+                new String[]{"Improve your team", "Set your starting XI", "Find new talent"});
+        gap(content, 20);
+        sectionHeading("NEXT FIXTURE", "MATCH DAY");
+        infoCard("TAIWAN PREMIER", "AFIFI UNITED     VS     HARBOR CITY", "Friendly  •  Ready to play");
+    }
 
-            paint.setShader(new android.graphics.RadialGradient(w*.5f, h*.44f,
-                    Math.max(w,h)*.65f, new int[]{Color.rgb(28,57,76),
-                    Color.rgb(7,17,29), Color.BLACK}, null,
-                    android.graphics.Shader.TileMode.CLAMP));
-            c.drawRect(0,0,w,h,paint);
-            paint.setShader(null);
+    private void squad() {
+        title("TEAM MANAGEMENT", "MY SQUAD", "Formation 4-3-3  •  Squad rating 72");
+        LinearLayout pitch = column();
+        pitch.setPadding(dp(12), dp(18), dp(12), dp(18));
+        pitch.setBackground(shape(Color.rgb(20, 76, 65), 16, Color.rgb(45, 119, 96)));
+        pitch.setGravity(Gravity.CENTER);
+        pitch.addView(text("LW                 ST                 RW", 14, Color.WHITE, true));
+        gap(pitch, 28);
+        pitch.addView(text("        CM        CM        CM", 14, Color.WHITE, true));
+        gap(pitch, 28);
+        pitch.addView(text("LB        CB        CB        RB", 14, Color.WHITE, true));
+        gap(pitch, 28);
+        pitch.addView(text("GK", 14, Color.WHITE, true));
+        content.addView(pitch);
+        gap(content, 16);
+        sectionHeading("STARTING XI", "PLAYER SLOTS");
+        String[] positions = {"GK  •  Lin Wei", "RB  •  Chen Bo", "CB  •  Huang Jun",
+                "CB  •  Wu Kai", "LB  •  Liu An", "CM  •  Zhang Yu",
+                "CM  •  Wang Lei", "CM  •  Xu Ming", "RW  •  Li Hao",
+                "ST  •  Chen Rui", "LW  •  Yang Fan"};
+        for (String p : positions) infoCard(p, "Fictional player  •  Rating 70–74", "Tap a slot in a future squad editor");
+    }
 
-            float cx=w*.5f, cy=h*.43f;
-            c.save();
-            c.rotate(t*260f, cx, cy);
-            paint.setStyle(Paint.Style.STROKE);
-            paint.setStrokeWidth(dp(2));
-            paint.setColor(cyan);
-            c.drawCircle(cx,cy,dp(105),paint);
-            paint.setColor(gold);
-            c.drawCircle(cx,cy,dp(132),paint);
-            Path polygon=new Path();
-            for(int i=0;i<6;i++){
-                double a=Math.PI*2*i/6;
-                float x=cx+(float)Math.cos(a)*dp(150);
-                float y=cy+(float)Math.sin(a)*dp(150);
-                if(i==0)polygon.moveTo(x,y);else polygon.lineTo(x,y);
-            }
-            polygon.close();
-            paint.setColor(Color.argb(100,75,216,204));
-            paint.setStrokeWidth(dp(1));
-            c.drawPath(polygon,paint);
-            c.restore();
+    private void market() {
+        title("SCOUTING NETWORK", "TRANSFER MARKET", "Browse fictional players in the demo catalogue.");
+        LinearLayout search = row();
+        search.setPadding(dp(12), dp(12), dp(12), dp(12));
+        search.setBackground(shape(panel2, 12, 0));
+        search.addView(text("⌕   Search players, positions or clubs", 13,
+                Color.rgb(185, 199, 215), false));
+        content.addView(search);
+        gap(content, 14);
+        sectionHeading("AVAILABLE", "FEATURED PLAYERS");
+        String[] players = {"A. Nakamura  •  ST  •  84", "M. Chen  •  CAM  •  82",
+                "J. Lin  •  CB  •  80", "K. Huang  •  RW  •  79",
+                "D. Wu  •  GK  •  78", "R. Wang  •  CM  •  77"};
+        for (String p : players) infoCard(p, "Taiwan  •  Fictional player", "Demo listing  •  Price varies");
+    }
 
-            float ballR=dp(48);
-            paint.setStyle(Paint.Style.FILL);
-            paint.setColor(Color.rgb(236,241,242));
-            c.drawCircle(cx,cy,ballR,paint);
-            c.save();
-            c.rotate(t*540f,cx,cy);
-            paint.setColor(Color.rgb(15,25,36));
-            Path pent=new Path();
-            for(int i=0;i<5;i++){
-                double a=-Math.PI/2+i*Math.PI*2/5;
-                float x=cx+(float)Math.cos(a)*ballR*.38f;
-                float y=cy+(float)Math.sin(a)*ballR*.38f;
-                if(i==0)pent.moveTo(x,y);else pent.lineTo(x,y);
-            }
-            pent.close(); c.drawPath(pent,paint);
-            paint.setStyle(Paint.Style.STROKE);
-            paint.setStrokeWidth(dp(2));
-            paint.setColor(Color.rgb(15,25,36));
-            c.drawCircle(cx,cy,ballR*.78f,paint);
-            c.restore();
-            paint.setStyle(Paint.Style.FILL);
+    private void play() {
+        title("MATCH CENTER", "CHOOSE A MODE", "Select a mode to continue.");
+        modeCard("QUICK MATCH", "Play a friendly match against a local opponent.");
+        modeCard("SEASON", "Progress through a fictional league campaign.");
+        modeCard("TRAINING", "Practice passing, shooting and team movement.");
+        modeCard("SKILL CHALLENGE", "Complete short football objectives.");
+    }
 
-            float alpha=Math.max(0f,Math.min(1f,(t-.38f)*3.2f));
-            paint.setTextAlign(Paint.Align.CENTER);
-            paint.setTypeface(Typeface.create("sans-serif-black",Typeface.NORMAL));
-            paint.setTextSize(dp(28));
-            paint.setColor(Color.argb((int)(255*alpha),255,255,255));
-            c.drawText("FIFA",cx,h*.73f,paint);
-            paint.setTextSize(dp(15));
-            paint.setColor(Color.argb((int)(255*alpha),238,190,78));
-            c.drawText("TAIWAN EDITION",cx,h*.73f+dp(28),paint);
+    private void settings() {
+        title("PREFERENCES", "SETTINGS", "Configure this independent prototype.");
+        infoCard("LANGUAGE", "Traditional Chinese / English / Indonesian", "Language selection placeholder");
+        infoCard("AUDIO", "Music and sound effects", "Audio controls placeholder");
+        infoCard("GRAPHICS", "Performance / Balanced / Quality", "Graphics controls placeholder");
+        infoCard("ABOUT", "FIFA Taiwan Edition  •  v2 Beta", "Independent fan-made prototype. Not affiliated with EA.");
+    }
 
-            paint.setTextSize(dp(10));
-            paint.setColor(Color.argb((int)(190*alpha),170,190,205));
-            c.drawText("V2 BETA",cx,h*.73f+dp(55),paint);
+    private View stat(String label, String value) {
+        LinearLayout box = column();
+        box.setGravity(Gravity.CENTER);
+        box.setPadding(dp(5), dp(10), dp(5), dp(10));
+        box.setBackground(shape(panel, 12, 0));
+        box.addView(text(value, 21, Color.WHITE, true));
+        box.addView(text(label, 9, teal, true));
+        return box;
+    }
+
+    private void sectionHeading(String small, String heading) {
+        content.addView(text(small, 10, teal, true));
+        gap(content, 3);
+        content.addView(text(heading, 18, Color.WHITE, true));
+        gap(content, 10);
+    }
+
+    private void horizontalCards(String[] names, String[] desc) {
+        HorizontalScrollView hsv = new HorizontalScrollView(this);
+        hsv.setHorizontalScrollBarEnabled(false);
+        LinearLayout items = row();
+        for (int i = 0; i < names.length; i++) {
+            LinearLayout card = column();
+            card.setPadding(dp(14), dp(14), dp(14), dp(14));
+            card.setBackground(shape(panel2, 14, 0));
+            card.addView(text(names[i], 12, gold, true));
+            gap(card, 8);
+            card.addView(text(desc[i], 12, Color.WHITE, false));
+            LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(dp(210), dp(100));
+            cp.rightMargin = dp(10);
+            items.addView(card, cp);
         }
+        hsv.addView(items);
+        content.addView(hsv);
+    }
+
+    private void infoCard(String heading, String detail, String footer) {
+        LinearLayout card = column();
+        card.setPadding(dp(14), dp(13), dp(14), dp(13));
+        card.setBackground(shape(panel, 13, Color.rgb(35, 53, 74)));
+        card.addView(text(heading, 14, Color.WHITE, true));
+        gap(card, 5);
+        card.addView(text(detail, 12, Color.rgb(174, 192, 211), false));
+        gap(card, 5);
+        card.addView(text(footer, 10, teal, false));
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2);
+        p.bottomMargin = dp(9);
+        content.addView(card, p);
+    }
+
+    private void modeCard(String heading, String detail) {
+        LinearLayout card = column();
+        card.setPadding(dp(16), dp(15), dp(16), dp(15));
+        card.setBackground(shape(panel2, 15, 0));
+        card.addView(text(heading, 16, gold, true));
+        gap(card, 6);
+        card.addView(text(detail, 12, Color.rgb(198, 211, 225), false));
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2);
+        p.bottomMargin = dp(12);
+        content.addView(card, p);
+    }
+
+    private Button actionButton(String label, int color) {
+        Button b = new Button(this);
+        b.setText(label);
+        b.setTextSize(12);
+        b.setTextColor(Color.rgb(16, 24, 34));
+        b.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        b.setAllCaps(false);
+        b.setBackgroundTintList(android.content.res.ColorStateList.valueOf(color));
+        return b;
+    }
+
+    private LinearLayout bottomNav() {
+        LinearLayout nav = row();
+        nav.setGravity(Gravity.CENTER);
+        nav.setPadding(0, dp(7), 0, dp(4));
+        nav.setBackground(shape(panel, 16, 0));
+        String[] labels = {"HOME", "SQUAD", "MARKET", "PLAY", "SETTINGS"};
+        for (String item : labels) {
+            TextView tab = text(item, 9, active.equals(item) ? gold :
+                    Color.rgb(151, 168, 188), true);
+            tab.setGravity(Gravity.CENTER);
+            tab.setPadding(dp(4), dp(12), dp(4), dp(12));
+            tab.setOnClickListener(v -> show(item));
+            nav.addView(tab, new LinearLayout.LayoutParams(0, -2, 1));
+        }
+        return nav;
+    }
+
+    @Override public void onBackPressed() {
+        if (!"HOME".equals(active)) show("HOME");
+        else super.onBackPressed();
     }
 }
