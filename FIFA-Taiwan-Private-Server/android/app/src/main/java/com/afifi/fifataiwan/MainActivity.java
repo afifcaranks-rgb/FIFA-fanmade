@@ -118,9 +118,10 @@ public class MainActivity extends Activity {
         title("SEASON 01  •  TAIWAN", "CLUB HUB", "Your club. Your decisions. Your season.");
         LinearLayout hero = column();
         hero.setPadding(dp(18), dp(18), dp(18), dp(18));
-        hero.setBackground(new GradientDrawable(GradientDrawable.Orientation.TL_BR,
-                new int[]{Color.rgb(32, 76, 91), Color.rgb(16, 34, 55), Color.rgb(20, 27, 45)}));
-        hero.setCornerRadius(dp(18));
+        GradientDrawable heroBackground = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
+                new int[]{Color.rgb(32, 76, 91), Color.rgb(16, 34, 55), Color.rgb(20, 27, 45)});
+        heroBackground.setCornerRadius(dp(18));
+        hero.setBackground(heroBackground);
         hero.addView(text("THE ROAD TO GLORY", 11, gold, true));
         gap(hero, 8);
         hero.addView(text("BUILD YOUR\nFOOTBALL STORY", 27, Color.WHITE, true));
