@@ -12,6 +12,7 @@ import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
+import android.widget.ProgressBar;
 
 /** Original native football-game UI. No WebView and no copied EA artwork/code. */
 public class MainActivity extends Activity {
@@ -29,7 +30,30 @@ public class MainActivity extends Activity {
         getWindow().setStatusBarColor(bg);
         getWindow().setNavigationBarColor(bg);
         getWindow().getDecorView().setSystemUiVisibility(0);
-        show("HOME");
+        showLoading();
+    }
+
+    private void showLoading() {
+        root = column();
+        root.setGravity(Gravity.CENTER);
+        root.setBackgroundColor(bg);
+        TextView logo = text("FIFA MOBILE", 30, gold, true);
+        logo.setGravity(Gravity.CENTER);
+        root.addView(logo, new LinearLayout.LayoutParams(-1, -2));
+        TextView edition = text("REBORN PROJECT  •  FAN-MADE", 10, teal, true);
+        edition.setGravity(Gravity.CENTER);
+        root.addView(edition);
+        gap(root, 28);
+        ProgressBar progress = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+        progress.setIndeterminate(true);
+        LinearLayout.LayoutParams pp = new LinearLayout.LayoutParams(dp(190), dp(4));
+        root.addView(progress, pp);
+        gap(root, 12);
+        TextView loading = text("LOADING CLUB DATA...", 10, Color.rgb(164,181,201), true);
+        loading.setGravity(Gravity.CENTER);
+        root.addView(loading);
+        setContentView(root);
+        root.postDelayed(() -> show("HOME"), 1400);
     }
 
     private int dp(float v) {
@@ -79,7 +103,7 @@ public class MainActivity extends Activity {
         root.setPadding(dp(16), dp(14), dp(16), dp(10));
 
         LinearLayout header = row();
-        TextView brand = text("TAIWAN  /  FOOTBALL", 13, gold, true);
+        TextView brand = text("FIFA MOBILE  /  REBORN", 13, gold, true);
         brand.setLetterSpacing(.08f);
         header.addView(brand, new LinearLayout.LayoutParams(0, -2, 1));
         TextView wallet = text("◈  100,000", 13, teal, true);
@@ -95,7 +119,7 @@ public class MainActivity extends Activity {
 
         if ("HOME".equals(page)) home();
         else if ("SQUAD".equals(page)) squad();
-        else if ("MARKET".equals(page)) market();
+        else if ("STORE".equals(page)) store();
         else if ("PLAY".equals(page)) play();
         else settings();
 
@@ -115,7 +139,7 @@ public class MainActivity extends Activity {
     }
 
     private void home() {
-        title("SEASON 01  •  TAIWAN", "CLUB HUB", "Your club. Your decisions. Your season.");
+        title("SEASON 01  •  WORLD LEAGUE", "MY CLUB", "Your club. Your decisions. Your season.");
         LinearLayout hero = column();
         hero.setPadding(dp(18), dp(18), dp(18), dp(18));
         GradientDrawable heroBackground = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
@@ -144,11 +168,11 @@ public class MainActivity extends Activity {
         content.addView(stats);
         gap(content, 20);
         sectionHeading("FEATURED", "CLUB ACTIVITIES");
-        horizontalCards(new String[]{"DAILY TRAINING", "SQUAD BUILDING", "TRANSFER MARKET"},
+        horizontalCards(new String[]{"DAILY TRAINING", "SQUAD BUILDING", "PLAYER STORE"},
                 new String[]{"Improve your team", "Set your starting XI", "Find new talent"});
         gap(content, 20);
         sectionHeading("NEXT FIXTURE", "MATCH DAY");
-        infoCard("TAIWAN PREMIER", "AFIFI UNITED     VS     HARBOR CITY", "Friendly  •  Ready to play");
+        infoCard("WORLD LEAGUE", "AFIFI UNITED     VS     HARBOR CITY", "Friendly  •  Ready to play");
     }
 
     private void squad() {
@@ -165,7 +189,7 @@ public class MainActivity extends Activity {
     }
 
     private void market() {
-        title("SCOUTING NETWORK", "TRANSFER MARKET", "Browse fictional players in the demo catalogue.");
+        title("PLAYER COLLECTION", "STORE", "Discover players and build your ultimate squad.");
         LinearLayout search = row();
         search.setPadding(dp(12), dp(12), dp(12), dp(12));
         search.setBackground(shape(panel2, 12, 0));
@@ -180,6 +204,8 @@ public class MainActivity extends Activity {
         for (String p : players) playerCard(p);
     }
 
+    private void store() { market(); }
+
     private void play() {
         title("MATCH CENTER", "CHOOSE A MODE", "Select a mode to continue.");
         modeCard("QUICK MATCH", "Play a friendly match against a local opponent.");
@@ -193,7 +219,7 @@ public class MainActivity extends Activity {
         infoCard("LANGUAGE", "Traditional Chinese / English / Indonesian", "Language selection placeholder");
         infoCard("AUDIO", "Music and sound effects", "Audio controls placeholder");
         infoCard("GRAPHICS", "Performance / Balanced / Quality", "Graphics controls placeholder");
-        infoCard("ABOUT", "FIFA Taiwan Edition  •  v2 Beta", "Independent fan-made prototype. Not affiliated with EA.");
+        infoCard("ABOUT", "FIFA Mobile Reborn  •  v0.3 Beta", "Independent fan-made prototype. Not affiliated with EA.");
     }
 
     private View stat(String label, String value) {
@@ -256,9 +282,10 @@ public class MainActivity extends Activity {
         details.setPadding(dp(12), 0, 0, 0);
         details.addView(text(heading, 14, Color.WHITE, true));
         gap(details, 6);
-        details.addView(text("Taiwan  •  Fictional player", 11, Color.rgb(174,192,211), false));
+        details.addView(text("World League  •  Fictional player", 11, Color.rgb(174,192,211), false));
         gap(details, 5);
-        details.addView(text("OVR 84   •   SKILL MOVES 4★", 10, gold, true));\n        gap(details, 5);\n        details.addView(text("FICTIONAL PLAYER CARD", 9, teal, true));
+        details.addView(text("OVR 84   •   SKILL MOVES 4★", 10, gold, true));
+        gap(details, 5);\n        details.addView(text("FICTIONAL PLAYER CARD", 9, teal, true));
         card.addView(details, new LinearLayout.LayoutParams(0, -2, 1));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
         lp.bottomMargin = dp(10);
@@ -293,7 +320,7 @@ public class MainActivity extends Activity {
         nav.setGravity(Gravity.CENTER);
         nav.setPadding(0, dp(7), 0, dp(4));
         nav.setBackground(shape(panel, 16, 0));
-        String[] labels = {"HOME", "SQUAD", "MARKET", "PLAY", "SETTINGS"};
+        String[] labels = {"HOME", "SQUAD", "STORE", "PLAY", "SETTINGS"};
         for (String item : labels) {
             TextView tab = text(item, 9, active.equals(item) ? gold :
                     Color.rgb(151, 168, 188), true);
