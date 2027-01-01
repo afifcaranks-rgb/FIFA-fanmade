@@ -100,6 +100,6 @@ public final class GameArtView extends View {
         paint(c,Color.rgb(239,195,89)); c.drawRect(w*.46f,h*.49f,w*.54f,h*.84f,p);
         p.setTextAlign(Paint.Align.CENTER);p.setTypeface(android.graphics.Typeface.create("sans-serif-condensed",1));p.setTextSize(Math.min(w,h)*.12f);p.setColor(Color.WHITE);c.drawText("TW",w*.5f,h*.73f,p);
         paint(c,Color.argb(230,7,16,29));c.drawRect(0,h*.88f,w,h,p);
-        p.setTextAlign(Paint.Align.CENTER);p.setTextSize(Math.min(w,h)*.105f);p.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);p.setColor(Color.rgb(245,198,94));c.drawText("TAIWAN",w*.5f,h*.97f,p);
+        p.setTextAlign(Paint.Align.CENTER);p.setTextSize(Math.min(w,h)*.105f);p.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);p.setColor(Color.rgb(245,198,94));c.drawText("LIN WEI",w*.5f,h*.97f,p);
     }
 }
