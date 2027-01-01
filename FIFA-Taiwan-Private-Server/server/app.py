@@ -90,10 +90,16 @@ class API(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = urlparse(self.path).path
-        if path in ("/", "/shop", "/shop/"):
-            page = WEB_DIR / "shop" / "index.html"
+        page_routes = {
+            "/": WEB_DIR / "pregame" / "index.html",
+            "/home": WEB_DIR / "pregame" / "index.html",
+            "/shop": WEB_DIR / "shop" / "index.html",
+            "/shop/": WEB_DIR / "shop" / "index.html"
+        }
+        if path in page_routes:
+            page = page_routes[path]
             if not page.is_file():
-                return send(self, 404, {"error": "Shop UI not found"})
+                return send(self, 404, {"error": "Requested UI page not found"})
             raw = page.read_bytes()
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
