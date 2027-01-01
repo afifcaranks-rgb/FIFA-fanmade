@@ -64,7 +64,7 @@ public final class GameArtView extends View {
         stroke(Color.argb(210,235,245,230),1.6f); c.drawLine(w*.17f,h*.67f,w*.83f,h*.67f,p); c.drawOval(new RectF(w*.43f,h*.70f,w*.57f,h*.91f),p);
         // Event strip
         paint(c,Color.argb(220,7,16,30)); c.drawRoundRect(w*.29f,h*.08f,w*.71f,h*.17f,8,8,p);
-        p.setTextAlign(Paint.Align.CENTER); p.setTextSize(Math.min(w,h)*.075f); p.setTypeface(android.graphics.Typeface.create("sans-serif-condensed",1)); p.setColor(Color.rgb(244,196,91)); c.drawText("TAIWAN PREMIER",w*.5f,h*.145f,p);
+        p.setTextAlign(Paint.Align.CENTER); p.setTextSize(Math.min(w,h)*.075f); p.setTypeface(android.graphics.Typeface.create("sans-serif-condensed",1)); p.setColor(Color.rgb(244,196,91)); c.drawText("WORLD LEAGUE",w*.5f,h*.145f,p);
     }
 
     private void pitch(Canvas c,float w,float h) {
@@ -98,7 +98,7 @@ public final class GameArtView extends View {
         paint(c,Color.rgb(34,127,135));
         Path shirt=new Path();shirt.moveTo(w*.34f,h*.48f);shirt.lineTo(w*.66f,h*.48f);shirt.lineTo(w*.84f,h*.88f);shirt.lineTo(w*.16f,h*.88f);shirt.close();c.drawPath(shirt,p);
         paint(c,Color.rgb(239,195,89)); c.drawRect(w*.46f,h*.49f,w*.54f,h*.84f,p);
-        p.setTextAlign(Paint.Align.CENTER);p.setTypeface(android.graphics.Typeface.create("sans-serif-condensed",1));p.setTextSize(Math.min(w,h)*.12f);p.setColor(Color.WHITE);c.drawText("TW",w*.5f,h*.73f,p);
+        p.setTextAlign(Paint.Align.CENTER);p.setTypeface(android.graphics.Typeface.create("sans-serif-condensed",1));p.setTextSize(Math.min(w,h)*.12f);p.setColor(Color.WHITE);c.drawText("FM",w*.5f,h*.73f,p);
         paint(c,Color.argb(230,7,16,29));c.drawRect(0,h*.88f,w,h,p);
         p.setTextAlign(Paint.Align.CENTER);p.setTextSize(Math.min(w,h)*.105f);p.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);p.setColor(Color.rgb(245,198,94));c.drawText("LIN WEI",w*.5f,h*.97f,p);
     }
