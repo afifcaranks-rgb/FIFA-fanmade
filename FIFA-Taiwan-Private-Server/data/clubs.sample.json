@@ -1,0 +1,16 @@
+[
+  {
+    "club_id": "twfc001",
+    "name": "Taipei City FC",
+    "country": "TWN",
+    "league_id": "twleague001",
+    "stadium": "Taipei Community Stadium"
+  },
+  {
+    "club_id": "twfc002",
+    "name": "Kaohsiung United",
+    "country": "TWN",
+    "league_id": "twleague001",
+    "stadium": "Harbor Sports Park"
+  }
+]
